@@ -415,6 +415,16 @@ test('cli allows --any-branch on a detached HEAD', async () => {
 	assert.ok(getCurrentBranchStub.notCalled);
 });
 
+test('cli reports when publishing is skipped', async t => {
+	const consoleLog = t.mock.method(console, 'log', () => {});
+
+	await loadCliImplementation({
+		'../source/ui.js': {default: async options => ({...options, confirm: true, version: '1.0.1'})},
+	});
+
+	assert.match(consoleLog.mock.calls.at(-1).arguments[0], /test-package 1\.0\.1.*Publishing skipped/v);
+});
+
 test('cli does not print that the package was published after a dry run', async () => {
 	const gracefulExitStub = sinon.stub();
 	const consoleLogStub = sinon.stub(console, 'log');

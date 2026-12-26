@@ -457,7 +457,9 @@ const run = async () => {
 		return;
 	}
 
-	if (options.stage && options.runPublish) {
+	if (!options.runPublish) {
+		console.log(`\n ${newPackage.name} ${newPackage.version} 🎉 Publishing skipped.`);
+	} else if (options.stage) {
 		const {cli: packageManagerCli} = options.packageManager;
 		const stageId = await getStageId(options.packageManager, {name: newPackage.name, version: newPackage.version, cwd: rootDirectory});
 		const approveInstructions = stageId
